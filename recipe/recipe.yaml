@@ -1,14 +1,17 @@
 context:
   name: shs-cassini-headers
-  version: "14.0.1"
+  version: "15.0.0"
+  # no release/shs-15.0.0 tag upstream yet, only the release/shs-15.0 branch
+  branch: "release/shs-15.0"
 
 package:
   name: ${{ name }}
   version: ${{ version }}
 
 source:
-  - url: https://github.com/HewlettPackard/shs-cassini-headers/archive/refs/tags/release/shs-${{ version }}.tar.gz
-    sha256: 63542c8d093ac49846bdfea7747c0f7c142e3bf73d5dfe3e9d3d7415708b3d19
+  - url: https://github.com/HewlettPackard/shs-cassini-headers/archive/refs/heads/${{ branch }}.tar.gz
+    sha256: 1d305d197f974415a1217901cd5359b01ab7f164a977bfb6c4c37cec29661f63
+#   sha256: 63542c8d093ac49846bdfea7747c0f7c142e3bf73d5dfe3e9d3d7415708b3d19  # 14.0.1
 
 build:
   number: 0
@@ -23,12 +26,12 @@ tests:
 about:
   homepage: https://github.com/HewlettPackard/shs-cassini-headers
   repository: https://github.com/HewlettPackard/shs-cassini-headers
-  license: GPL-2.0-or-later OR BSD-3-Clause  # Dual license from cray-cassini-headers-public.spec
-  license_file: cray-cassini-headers-public.spec
+  license: GPL-2.0-or-later OR BSD-3-Clause  # Dual GPLv2/BSD from cray-cassini-headers-user.spec
+  license_file: cray-cassini-headers-user.spec
   summary: 'Headers for Cassini (Slingshot) interconnect'
   description: |
     Provides headers and shared data (e.g., JSON definitions) for Cassini-based systems.
-    Dual-licensed under GPL-2.0-or-later or BSD-3-Clause as per cray-cassini-headers-public.spec.
+    Dual-licensed under GPL-2.0-or-later or BSD-3-Clause as per cray-cassini-headers-user.spec.
 
 extra:
   recipe-maintainers:
