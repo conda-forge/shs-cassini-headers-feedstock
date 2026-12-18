@@ -1,0 +1,24 @@
+Add riscv64 fence definitions, which otherwise hit #error "Unsupported CPU architecture".
+
+diff --git a/include/cxi_prov_hw.h b/include/cxi_prov_hw.h
+index d799021..26c7d47 100644
+--- a/include/cxi_prov_hw.h
++++ b/include/cxi_prov_hw.h
+@@ -49,6 +49,17 @@
+ #define wp_fence() sfence()
+ #define wc_fence() sfence()
+ 
++#elif defined(__riscv)
++
++/* fence ow,ow orders prior memory and I/O writes before subsequent memory
++ * and I/O writes, as the Linux riscv wmb() does. This covers both host
++ * memory command writes before the write pointer doorbell write, and
++ * ordering between writes to write combined device memory.
++ */
++#define sfence() __asm__ __volatile__ ( "fence ow,ow" ::: "memory" )
++#define wp_fence() sfence()
++#define wc_fence() sfence()
++
+ #else
+ #error "Unsupported CPU architecture"
+ #endif
